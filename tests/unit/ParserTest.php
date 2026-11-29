@@ -9,5 +9,4 @@ use PHPUnit\Framework\TestCase;
 
 final class ParserTest extends TestCase
 {
-
 }
