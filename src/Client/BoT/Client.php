@@ -25,8 +25,10 @@ class Client extends Parser
     protected function parse(string $data): array
     {
         $res = [];
+        if (false === json_validate($data)) {
+            throw new \Exception("Error parse result");
+        }
         echo($data);
-
         return $res;
     }
 }

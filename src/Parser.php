@@ -25,14 +25,17 @@ abstract class Parser
      * ]
      * @return array <string, array <string, float>>
      */
-    public function get(): array
+    public function get(): ?array
     {
         $response = $this->client->request(
             $this->method(),
             $this->url(),
             $this->options()
         );
-        return  $this->parse($response->getBody()->getContents());
+        if ($response->getStatusCode() === 200) {
+            return $this->parse($response->getBody()->getContents());
+        }
+        throw new \Exception(sprintf("Can't open URL. Status code: %d", $response->getStatusCode()));
     }
 
     /**
