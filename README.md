@@ -13,11 +13,13 @@ Set of scripts for load currency rates from exchange sites.
 * https://moneyshopphuket.com/
 * https://ex24.pro/
 * https://yesexchangethailand.com/
-* https://phulux.com
+* https://phulux.com/
 * https://moneyclub.cash/
 * https://lionexchange.com/
 * https://mamyexchange.com/
 * https://arbi.exchange/
+* https://exfm.app/
+* https://cat-exchange.com/
 
 #### Online Exchange services
 
