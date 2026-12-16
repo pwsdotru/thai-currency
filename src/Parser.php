@@ -6,6 +6,7 @@ namespace ThaiCurrency;
 
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\ClientException;
+use ThaiCurrency\Exceptions\ParserException;
 
 abstract class Parser
 {
@@ -27,15 +28,19 @@ abstract class Parser
      */
     public function get(): ?array
     {
-        $response = $this->client->request(
-            $this->method(),
-            $this->url(),
-            $this->options()
-        );
-        if ($response->getStatusCode() === 200) {
-            return $this->parse($response->getBody()->getContents());
+        try {
+            $response = $this->client->request(
+                $this->method(),
+                $this->url(),
+                $this->options()
+            );
+            if ($response->getStatusCode() === 200) {
+                return $this->parse($response->getBody()->getContents());
+            }
+        } catch (ClientException $e) {
+            throw new ParserException(sprintf("Error with HTTP: %s", $e->getMessage()), $e->getCode(), $e);
         }
-        throw new \Exception(sprintf("Can't open URL. Status code: %d", $response->getStatusCode()));
+        throw new ParserException(sprintf("Can't open URL. Status code: %d", $response->getStatusCode()));
     }
 
     /**

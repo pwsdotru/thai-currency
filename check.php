@@ -6,7 +6,11 @@ require_once(__DIR__ . "/vendor/autoload.php");
 
 use ThaiCurrency\Client\BoT\Client;
 
-$parser = new Client();
-$data = $parser->get();
+try {
+    $parser = new Client();
+    $data = $parser->get();
+    print_r($data);
+} catch (Exception $e) {
+    printf("Error: %s\n", $e->getMessage());
 
-print_r($data);
+}
