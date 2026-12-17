@@ -21,8 +21,8 @@ abstract class Parser
      * Return array with rates for THB.
      * Like
      * [
-     *  "USD" => ["BUY" => 33.4, "SELL" => 33.6],
-     *  "EUR" => ["BUY" => 36.1, "SELL" => 37.0],
+     *  "USD" => ["BUY" => 33.4, "SELL" => 33.6, "DATE" => "2026-12-17"],
+     *  "EUR" => ["BUY" => 36.1, "SELL" => 37.0, "DATE" => "2026-12-17"],
      * ]
      * @return array <string, array <string, float>>
      */

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace ThaiCurrency\Client\BoT;
 
 use ThaiCurrency\Parser;
+use ThaiCurrency\Exceptions\ParserException;
 
 class Client extends Parser
 {
@@ -25,10 +26,33 @@ class Client extends Parser
     protected function parse(string $data): array
     {
         $res = [];
-        if (false === json_validate($data)) {
-            throw new \Exception("Error parse result");
+        $currency = $this->getCurrencyData($data);
+        foreach ($currency as $c) {
+            $res[$c["currency_id"]] = [
+                "DATE" => $c["period"],
+                "BUY" => $c["buying_sight"] !== "-" ? (float)$c["buying_sight"] : $c["buying_transfer"],
+                "SELL" => (float)$c["selling"],
+            ];
         }
-        echo($data);
         return $res;
+    }
+
+    /**
+     * @param string  $data
+     * @return array <int, array<string, mixed>>
+     */
+    protected function getCurrencyData(string $data): array
+    {
+        if (false === json_validate($data)) {
+            throw new ParserException("Error parse result: Invalid JSON");
+        }
+        $array = json_decode($data, true);
+        if (false === is_array($array) && empty($array)) {
+            throw new ParserException("Error parse result: Can't decode response");
+        }
+        if (array_key_exists("responseContent", $array) && is_array($array["responseContent"])) {
+            return $array["responseContent"];
+        }
+        throw new ParserException("Error parse result: Not found currency data");
     }
 }
