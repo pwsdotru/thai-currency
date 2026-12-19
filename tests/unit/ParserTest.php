@@ -39,7 +39,7 @@ final class ParserTest extends TestCase
      * @return mixed
      * @throws \ReflectionException
      */
-    protected static function getPrivateProperty(object $object, string $propertyName)
+    protected static function getPrivateProperty(Parser $object, string $propertyName)
     {
         $reflectionClass = new ReflectionClass($object);
         $property = $reflectionClass->getProperty($propertyName);

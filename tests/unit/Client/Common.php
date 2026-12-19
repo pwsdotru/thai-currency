@@ -10,10 +10,10 @@ use ThaiCurrency\Parser;
 
 class Common extends TestCase
 {
-    protected function callProtectedMethod(Parser $obj, string $name): mixed
+    protected function callProtectedMethod(Parser $obj, string $name, $arg = null): mixed
     {
         $reflectionClass = new ReflectionClass($obj);
         $method = $reflectionClass->getMethod($name);
-        return $method->invoke($obj);
+        return $method->invoke($obj, $arg);
     }
 }
