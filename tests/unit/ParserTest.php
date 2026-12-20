@@ -34,7 +34,7 @@ final class ParserTest extends TestCase
     }
 
     /**
-     * @param object $object
+     * @param Parser $object
      * @param string $propertyName
      * @return mixed
      * @throws \ReflectionException

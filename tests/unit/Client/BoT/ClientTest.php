@@ -38,6 +38,9 @@ final class ClientTest extends Common
         $data = $this->callProtectedMethod($client, "getCurrencyData", $json);
     }
 
+    /**
+     * @return array <int, array<int, string>>
+     */
     public static function getCurrencyDataProvider(): array
     {
         return [

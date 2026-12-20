@@ -20,6 +20,7 @@ Set of scripts for load currency rates from exchange sites.
 * https://arbi.exchange/
 * https://exfm.app/
 * https://cat-exchange.com/
+* https://senateexchange.org/
 
 #### Online Exchange services
 
