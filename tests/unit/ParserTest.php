@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace tests\unit;
 
+use tests\unit\Client\Common;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
+use ThaiCurrency\Exceptions\ParserException;
 use ThaiCurrency\Parser;
 
-final class ParserTest extends TestCase
+final class ParserTest extends Common
 {
     public function testConstruct(): void
     {
@@ -26,6 +29,7 @@ final class ParserTest extends TestCase
             {
                 return [];
             }
+
             protected function url(): string
             {
                 return '';
@@ -33,16 +37,23 @@ final class ParserTest extends TestCase
         };
     }
 
-    /**
-     * @param Parser $object
-     * @param string $propertyName
-     * @return mixed
-     * @throws \ReflectionException
-     */
-    protected static function getPrivateProperty(Parser $object, string $propertyName)
+    #[DataProvider('getJsonDataProvider')]
+    public function testGetCurrencyDataFail(string $json): void
     {
-        $reflectionClass = new ReflectionClass($object);
-        $property = $reflectionClass->getProperty($propertyName);
-        return $property->getValue($object);
+        $client = $this->getClientMock();
+        $this->expectException(ParserException::class);
+        $this->callProtectedMethod($client, "getJsonData", [$json, "test"]);
+    }
+
+    /**
+     * @return array <int, array<int, string>>
+     */
+    public static function getJsonDataProvider(): array
+    {
+        return [
+            ["wrong json"],
+            ["{}"],
+            ["{\"data\":\"2\"}"],
+        ];
     }
 }

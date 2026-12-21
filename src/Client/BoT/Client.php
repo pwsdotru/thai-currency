@@ -26,7 +26,7 @@ class Client extends Parser
     protected function parse(string $data): array
     {
         $res = [];
-        $currency = $this->getCurrencyData($data);
+        $currency = $this->getJsonData($data, "responseContent");
         foreach ($currency as $c) {
             $res[$c["currency_id"]] = [
                 "DATE" => $c["period"],
@@ -35,24 +35,5 @@ class Client extends Parser
             ];
         }
         return $res;
-    }
-
-    /**
-     * @param string  $data
-     * @return array <int, array<string, mixed>>
-     */
-    protected function getCurrencyData(string $data): array
-    {
-        if (false === json_validate($data)) {
-            throw new ParserException("Error parse result: Invalid JSON");
-        }
-        $array = json_decode($data, true);
-        if (false === is_array($array) && empty($array)) {
-            throw new ParserException("Error parse result: Can't decode response");
-        }
-        if (array_key_exists("responseContent", $array) && is_array($array["responseContent"])) {
-            return $array["responseContent"];
-        }
-        throw new ParserException("Error parse result: Not found currency data");
     }
 }

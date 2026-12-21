@@ -25,7 +25,8 @@ class Client extends Parser
      */
     protected function parse(string $data): array
     {
-        echo($data);
+        $currency = $this->getJsonData($data, "result");
+        print_r($currency);
         return [];
     }
 }

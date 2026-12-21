@@ -64,6 +64,24 @@ abstract class Parser
     }
 
     /**
+     * @return array <int, array<string, mixed>>
+     * @throws ParserException
+     */
+    protected function getJsonData(string $data, string $key): array
+    {
+        if (false === json_validate($data)) {
+            throw new ParserException("Error parse result: Invalid JSON");
+        }
+        $array = json_decode($data, true);
+        if (false === is_array($array) && empty($array)) {
+            throw new ParserException("Error parse result: Can't decode response");
+        }
+        if (array_key_exists($key, $array) && is_array($array[$key])) {
+            return $array[$key];
+        }
+        throw new ParserException("Error parse result: Not found currency data");
+    }
+    /**
      * Return URL for request
      * @return string
      */
