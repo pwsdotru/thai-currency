@@ -24,7 +24,7 @@ abstract class Parser
      *  "USD" => ["BUY" => 33.4, "SELL" => 33.6, "DATE" => "2026-12-17"],
      *  "EUR" => ["BUY" => 36.1, "SELL" => 37.0, "DATE" => "2026-12-17"],
      * ]
-     * @return array <string, array <string, float>>
+     * @return array <string, array <string, float|string>>
      */
     public function get(): ?array
     {
@@ -90,7 +90,7 @@ abstract class Parser
 
     /**
      * @param string $data
-     * @return array <string, array <string, float>>
+     * @return array <string, array <string, float|string>>
      */
     abstract protected function parse(string $data): array;
 }

@@ -21,12 +21,36 @@ class Client extends Parser
 
     /**
      * @param string $data
-     * @return array <string, array <string, float>>
+     * @return array <string, array <string, float|string>>
      */
     protected function parse(string $data): array
     {
         $currency = $this->getJsonData($data, "result");
-        print_r($currency);
-        return [];
+        $keys = [];
+        $res = [];
+        $date = date("Y-m-d");
+
+        foreach ($currency as $c) {
+            $k = $c["cname"];
+            if (array_key_exists($k, $keys)) {
+                $keys[$k]++;
+            } else {
+                $keys[$k] = 0;
+            }
+        }
+
+        foreach ($currency as $c) {
+            $k = (string) $c["cname"];
+            if ($keys[$k] > 0) {
+                $k .= $c["cvalue1"][0];
+            }
+            $res[$k] = [
+                "DATE" => $date,
+                "BUY" => (float)$c["crate"],
+                "SELL" => (float)$c["crateb"],
+            ];
+        }
+
+        return $res;
     }
 }

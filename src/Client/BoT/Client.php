@@ -21,7 +21,7 @@ class Client extends Parser
 
     /**
      * @param string $data
-     * @return array <string, array <string, float>>
+     * @return array <string, array <string, float|string>>
      */
     protected function parse(string $data): array
     {
