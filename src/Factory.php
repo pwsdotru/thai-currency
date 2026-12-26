@@ -15,6 +15,8 @@ final class Factory
                 return new Client\BoT\Client();
             case "valueplus":
                 return new Client\Valueplus\Client();
+            case "moneyshop":
+                return new Client\Moneyshop\Client();
         }
         throw new \Exception("Wrong client name");
     }

@@ -5,11 +5,11 @@ Set of scripts for load currency rates from exchange sites.
 ### Sources
 
 #### Official
-* https://www.bot.or.th/en/statistics/exchange-rate.html
+* https://www.bot.or.th/en/statistics/exchange-rate.html ([src](./src/Client/BoT/Client.php))
 
 #### Offline Exchange services
 
-* https://valueplusexchange.com/
+* https://valueplusexchange.com/ ([src](./src/Client/Valueplus/Client.php))
 * https://moneyshopphuket.com/
 * https://ex24.pro/
 * https://yesexchangethailand.com/
