@@ -25,11 +25,23 @@ class Client extends Parser
      */
     protected function parse(string $data): array
     {
-        $currency = $this->getJsonData($data, "result");
-        print_r($currency);
         $res = [];
-
-
+        $currency = $this->getJsonData($data, "result");
+        foreach ($currency as $c) {
+            $date = $this->checkDate($c["updated_at"]);
+            if (null !== $date) {
+                $res[] = $c;
+            }
+        }
+        print_r($currency);
         return $res;
+    }
+
+    private function checkDate(string $date): ?string
+    {
+        if (!empty($date)) {
+            return $date;
+        }
+        return null;
     }
 }
