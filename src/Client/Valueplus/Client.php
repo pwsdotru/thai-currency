@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace ThaiCurrency\Client\Valueplus;
 
 use ThaiCurrency\Parser;
-use ThaiCurrency\Exceptions\ParserException;
 
 class Client extends Parser
 {

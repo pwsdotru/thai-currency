@@ -5,14 +5,28 @@ declare(strict_types=1);
 namespace ThaiCurrency\Client\Moneyshop;
 
 use ThaiCurrency\Parser;
-use ThaiCurrency\Exceptions\ParserException;
+use DateTimeImmutable;
 
 class Client extends Parser
 {
     /**
-     * @const string $url
+     * @const string URL
      */
     private const URL = "https://sidkovd.ru/rates_adm/data/out.json?t=%s";
+
+    /**
+     * @const int DAYDELAY
+     */
+    private const DAYDELAY = 14;
+
+    private DateTimeImmutable $stopDate;
+
+    public function __construct()
+    {
+        $dt = new DateTimeImmutable();
+        $this->stopDate = $dt->modify(sprintf("-%d days", self::DAYDELAY));
+        parent::__construct();
+    }
 
     protected function url(): string
     {
@@ -28,9 +42,23 @@ class Client extends Parser
         $res = [];
         $currency = $this->getJsonData($data, "result");
         foreach ($currency as $c) {
-            $date = $this->checkDate($c["updated_at"]);
+            $date = $this->checkDate($c["updated_at"] ?? "");
             if (null !== $date) {
-                $res[] = $c;
+                $from = $c["currencyFrom"];
+                $to = $c["currencyTo"];
+                if (strtoupper(substr($from, 0, 3)) === "THB") {
+                    $key = $to;
+                    $op = "SELL";
+                } elseif (strtoupper(substr($to, 0, 3)) === "THB") {
+                    $key = $from;
+                    $op = "BUY";
+                } else {
+                    continue;
+                }
+                if (!array_key_exists($key, $res)) {
+                    $res[$key] = ["DATE" => $date];
+                }
+                $res[$key][$op] = (float)$c["rate"];
             }
         }
         print_r($currency);
@@ -40,7 +68,10 @@ class Client extends Parser
     private function checkDate(string $date): ?string
     {
         if (!empty($date)) {
-            return $date;
+            $dt = DateTimeImmutable::createFromFormat(DateTimeImmutable::ISO8601, $date);
+            if ($dt && $dt > $this->stopDate) {
+                return $dt->format("Y-m-d");
+            }
         }
         return null;
     }
