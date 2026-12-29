@@ -17,7 +17,7 @@ class Client extends Parser
     /**
      * @const int DAYDELAY
      */
-    private const DAYDELAY = 14;
+    private const DAYDELAY = 365;
 
     private DateTimeImmutable $stopDate;
 
@@ -49,16 +49,24 @@ class Client extends Parser
                 if (strtoupper(substr($from, 0, 3)) === "THB") {
                     $key = $to;
                     $op = "SELL";
+                    $index = "revRate";
+                    if ("THB" !== $from) {
+                        $key .= "_" . $from;
+                    }
                 } elseif (strtoupper(substr($to, 0, 3)) === "THB") {
                     $key = $from;
                     $op = "BUY";
+                    $index = "rate";
+                    if ("THB" !== $to) {
+                        $key .= "_" . $to;
+                    }
                 } else {
                     continue;
                 }
                 if (!array_key_exists($key, $res)) {
                     $res[$key] = ["DATE" => $date];
                 }
-                $res[$key][$op] = (float)$c["rate"];
+                $res[$key][$op] = (float)$c[$index];
             }
         }
         print_r($currency);
