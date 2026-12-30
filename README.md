@@ -11,7 +11,7 @@ Set of scripts for load currency rates from exchange sites.
 
 * https://valueplusexchange.com/ ([src](./src/Client/Valueplus/Client.php))
 * https://moneyshopphuket.com/
-* https://ex24.pro/
+* https://exchange24.pro/
 * https://yesexchangethailand.com/
 * https://phulux.com/
 * https://moneyclub.cash/

@@ -17,6 +17,8 @@ final class Factory
                 return new Client\Valueplus\Client();
             case "moneyshop":
                 return new Client\Moneyshop\Client();
+            case "ex24":
+                return new Client\Ex24\Client();
         }
         throw new \Exception("Wrong client name");
     }
